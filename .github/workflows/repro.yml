@@ -1,0 +1,30 @@
+name: Repro
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  repro:
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24, 26]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - name: test.concurrent with a lazy require (expected to fail)
+        run: |
+          if npx jest __tests__/concurrent.test.js; then
+            echo "::error::concurrent.test.js passed; the bug did not reproduce"
+            exit 1
+          fi
+          echo "Reproduced: concurrent.test.js failed as described in the README."
+      - name: Same tests run sequentially (passes)
+        run: npx jest __tests__/sequential.test.js
+      - name: Lazy require warmed in beforeAll (passes)
+        run: npx jest __tests__/warmed.test.js

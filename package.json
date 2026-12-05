@@ -1,0 +1,16 @@
+{
+  "name": "jest-concurrent-require-repro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal reproduction: a lazy require() inside a running test.concurrent test throws once another concurrent test has finished.",
+  "license": "MIT",
+  "scripts": {
+    "test": "jest",
+    "test:concurrent": "jest __tests__/concurrent.test.js",
+    "test:sequential": "jest __tests__/sequential.test.js",
+    "test:warmed": "jest __tests__/warmed.test.js"
+  },
+  "devDependencies": {
+    "jest": "30.5.2"
+  }
+}
